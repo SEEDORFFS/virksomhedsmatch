@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VirksomhedsMatch · NEXT Tømrer GF2</title>
+  <meta name="description" content="Byg din lærlingeprofil og se, hvilken type tømrervirksomhed der passer til dine ønsker. Et refleksionsværktøj til GF2 Tømrer på NEXT Uddannelse København.">
+  <link rel="icon" type="image/png" href="assets/next-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-goto="intro" aria-label="VirksomhedsMatch – til forsiden">
+      <span class="brand-logo"><img src="assets/next-logo.png" alt="NEXT Uddannelse København"></span>
+      <span class="brand-text">
+        <span class="brand-name">VIRKSOMHEDS<b>MATCH</b></span>
+        <span class="brand-sub">Tømrer · GF2</span>
+      </span>
+    </a>
+    <nav class="steps" aria-label="Forløb">
+      <span class="step" data-step="intro">01 <span>Start</span></span>
+      <span class="step" data-step="builder">02 <span>Profil</span></span>
+      <span class="step" data-step="results">03 <span>Match</span></span>
+    </nav>
+  </header>
+
+  <main id="app">
+
+    <!-- ============ FORSIDE ============ -->
+    <section class="screen" id="intro" aria-labelledby="intro-title">
+      <div class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="dot"></span> Refleksionsværktøj · ingen login</p>
+          <h1 id="intro-title" class="hero-title">VIRKSOMHEDS<span>MATCH</span></h1>
+          <p class="hero-sub">Byg din lærlingeprofil – og find ud af, hvilken type tømrervirksomhed der passer til dine ønsker.</p>
+          <div class="hero-text">
+            <p>Der findes mange forskellige tømrervirksomheder. Nogle har få ansatte og arbejder tæt sammen med kunderne. Andre bygger store projekter med mange håndværkere.</p>
+            <p class="hero-q">Hvordan vil <em>DU</em> helst arbejde?</p>
+            <p>Indstil dine præferencer, byg din profil og se, hvilke virksomhedstyper du måske vil trives bedst i.</p>
+          </div>
+          <button class="btn btn-primary btn-xl" data-goto="builder">
+            BYG MIN PROFIL
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <ul class="intro-facts">
+            <li><b>8</b> attributter</li>
+            <li><b>3</b> virksomhedstyper</li>
+            <li><b>0</b> data sendes afsted</li>
+          </ul>
+        </div>
+        <div class="intro-visual" aria-hidden="true">
+          <div class="preview-card">
+            <div class="pc-head">
+              <span class="pc-badge">LÆRLINGEPROFIL</span>
+              <span class="pc-lvl">GF2</span>
+            </div>
+            <div class="pc-avatar" id="intro-avatar"></div>
+            <div class="pc-bars" id="intro-bars"></div>
+          </div>
+          <div class="float-tag t1">Variation</div>
+          <div class="float-tag t2">Store projekter</div>
+          <div class="float-tag t3">Tæt fællesskab</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROFILBYGGER ============ -->
+    <section class="screen" id="builder" aria-labelledby="builder-title" hidden>
+      <div class="builder-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Trin 2 af 3</p>
+          <h2 id="builder-title" class="section-title">Byg din profil</h2>
+          <p class="lead">Flyt hver markør derhen, hvor det passer bedst til dig. Der er ingen rigtige eller forkerte svar – begge sider er lige gode måder at arbejde på. Tryk på <span class="i-inline">i</span> for eksempler.</p>
+        </div>
+        <div class="progress" role="status" aria-live="polite">
+          <div class="progress-label"><span id="touched-count">0</span>/8 justeret</div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <div class="sliders" id="sliders"></div>
+
+        <aside class="profile-panel" aria-label="Din profil – live">
+          <div class="profile-card" id="live-card">
+            <div class="pc-head">
+              <span class="pc-badge">LÆRLINGEPROFIL</span>
+              <span class="pc-lvl">LIVE</span>
+            </div>
+            <label class="name-field">
+              <span>Dit navn (valgfrit – gemmes kun på denne enhed)</span>
+              <input type="text" id="student-name" maxlength="40" placeholder="Skriv dit navn" autocomplete="off">
+            </label>
+            <div class="radar-wrap"><svg id="live-radar" viewBox="0 0 320 320" role="img" aria-label="Radargraf over din præferenceprofil"></svg></div>
+            <p class="radar-note">Grafen viser <b>retningen</b> på dine ønsker – ikke hvor dygtig du er. Midten er "begge dele".</p>
+            <div class="pc-tags" id="live-tags"></div>
+          </div>
+          <div class="builder-actions">
+            <button class="btn btn-ghost" id="btn-reset-sliders" type="button">Nulstil sliders</button>
+            <button class="btn btn-primary" id="btn-see-match" type="button">SE MIT VIRKSOMHEDSMATCH
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="hint" id="untouched-hint" hidden></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ RESULTATSIDE ============ -->
+    <section class="screen" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Trin 3 af 3</p>
+          <h2 id="results-title" class="section-title">Dit VirksomhedsMatch</h2>
+          <p class="print-only print-meta" id="print-meta"></p>
+        </div>
+        <div class="results-actions no-print">
+          <button class="btn btn-ghost" data-goto="builder" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Justér profil</button>
+          <button class="btn btn-ghost" id="btn-print" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg> Udskriv / gem PDF</button>
+          <button class="btn btn-ghost" id="btn-restart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg> Start forfra</button>
+        </div>
+      </div>
+
+      <div class="disclaimer" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <p><b>Resultatet er vejledende.</b> Scoren viser, hvor godt dine <em>ønsker</em> passer med en <em>typisk</em> virksomhed af hver type. Det er ikke en videnskabelig måling af, hvor godt du vil trives, eller hvor dygtig du er. Virksomheder er forskellige – også inden for samme type.</p>
+      </div>
+
+      <!-- B. Match -->
+      <h3 class="block-title"><span>01</span> Virksomhedstyper</h3>
+      <div class="match-grid" id="match-grid"></div>
+
+      <!-- C. Forklaring -->
+      <h3 class="block-title"><span>02</span> Hvorfor peger din profil derhen?</h3>
+      <div class="explain-card" id="explanation"></div>
+
+      <!-- A. Profil -->
+      <h3 class="block-title"><span>03</span> Din arbejdsprofil</h3>
+      <div class="result-profile">
+        <div class="radar-wrap result-radar"><svg id="result-radar" viewBox="0 0 320 320" role="img" aria-label="Radargraf over din præferenceprofil"></svg></div>
+        <div class="pref-bars" id="pref-bars"></div>
+      </div>
+
+      <!-- D. Refleksion -->
+      <h3 class="block-title"><span>04</span> Refleksion</h3>
+      <div class="reflection" id="reflection"></div>
+
+      <!-- Beregning -->
+      <details class="how" id="how">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+          Sådan beregnes dit match
+        </summary>
+        <div class="how-body">
+          <p>Matchet er en <b>gennemsigtig, regelbaseret beregning</b> – der er ingen kunstig intelligens, og intet sendes nogen steder hen.</p>
+          <ol>
+            <li>Hver virksomhedstype har et <b>typisk interval</b> på hver af de otte skalaer. Fx ligger "Opgavestørrelse" for en lille virksomhed typisk mellem 0 og 35.</li>
+            <li>Ligger din markør <b>inden for intervallet</b>, giver den skala 100 % overensstemmelse.</li>
+            <li>Ligger den <b>uden for</b>, falder overensstemmelsen gradvist – jo længere væk, jo lavere.</li>
+            <li>De otte skalaer lægges sammen med en <b>vægt</b> (opgavestørrelse og arbejdsfællesskab vægter lidt mere, fordi de hænger tættest sammen med virksomhedens størrelse).</li>
+            <li>De tre scorer beregnes <b>hver for sig</b> og giver derfor ikke 100 % tilsammen.</li>
+          </ol>
+          <p class="muted">Intervallerne er foreløbige eksempeldata og bliver justeret med input fra virksomhedskonsulenten.</p>
+          <div class="calc-table-wrap" id="calc-table"></div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/next-logo.png" alt="" class="footer-logo">
+    <p>VirksomhedsMatch · Udviklet til GF2 Tømrer på NEXT Uddannelse København · Prototype</p>
+    <p class="muted">Ingen data forlader din enhed. Resultatet er vejledende.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="match-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
